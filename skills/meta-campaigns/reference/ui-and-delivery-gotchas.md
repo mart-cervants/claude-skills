@@ -60,6 +60,13 @@ modal pre-selecting "keep current settings"; read before confirming.
 - Test-events tools need a publicly reachable URL (not localhost).
 - Interface language can change how interests render; switch to English to
   confirm interest names when a label looks wrong.
+- **WhatsApp as a destination needs the number linked to the Page.** If the link fails (generic "can't connect, try later"
+  error, no human support unless you pay for Meta Verified), don't block the test: switch the destination to **Messenger**
+  (same messaging objective, no pixel, the same per-angle message templates and conversation log), or send the ad to the
+  website (UTM + pixel) with a WhatsApp button. Retry the link from time to time and, if it starts working, repeat the
+  test with WhatsApp to compare. Link attempts: Page settings (linked accounts), "Connect account" in Ads Manager, the
+  WhatsApp Business app. Typical blockers reported by vendors: number already tied to another business, marketing
+  messages configured in the app, missing Page admin rights.
 - Some brands/tools have no matching interest; use job titles, behaviors or
   lookalikes instead of forcing a poor match.
 - A Page is required to run ads; the account currency and time zone
