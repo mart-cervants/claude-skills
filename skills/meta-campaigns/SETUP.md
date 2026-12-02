@@ -51,7 +51,7 @@ Business Manager / token permissions), not just in prompts.
 - Payment method and a spending limit.
 - Tracking for the chosen event (pixel and/or Conversions API); consent behavior
   decided. Not needed for messaging objectives.
-- A destination that works on a phone (WhatsApp link, booking page).
+- A destination that works on a phone (WhatsApp link, booking page). For WhatsApp ads the number must also be linked to the Page; check it early because support can be hard to reach. Messenger is the fallback (see `reference/ui-and-delivery-gotchas.md`).
 
 ## 4. Machine and network
 
