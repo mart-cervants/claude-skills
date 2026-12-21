@@ -1,6 +1,6 @@
 ---
 name: social-brand-kit
-description: Use when setting up social media content work for any brand, business or page — creates and maintains the per-project "brand kit" (brand profile, voice, guardrails, pillars, visual identity, inspiration, backlog) inside the project, by reading a website, social page or description and confirming it with the user. Also the shared reference for how the other social skills (content-ideas, facebook-page-content, social-visuals) find and use the kit. Use first on any new brand, or when the kit is missing or outdated.
+description: Use when setting up social media content work for any brand, business or page — creates and maintains the per-project "brand kit" (brand profile, voice, guardrails, pillars, visual identity, inspiration, backlog) inside the project, by reading a website, social page or description (or, for a brand that doesn't exist yet, the product's PRD and saas-brand) and confirming it with the user. Also the shared reference for how the other social skills (content-ideas, facebook-page-content, social-visuals) find and use the kit. Use first on any new brand, or when the kit is missing or outdated.
 ---
 
 # Social Brand Kit
@@ -56,6 +56,26 @@ Read `reference/kit-structure.md` for the folder layout and what each file is fo
    them).
 7. **Report** what was created, what's still `TODO`, and the next step
    (`content-ideas` → `facebook-page-content`).
+
+### New brand (nothing to read yet)
+
+When the brand is being created rather than described, usually a new product
+going through `saas-brand`, there's no website or page to learn from. Same
+workflow, three differences:
+
+- **Source (step 2):** the product's `docs/PRD.md` (audience, promise, markets,
+  languages) and the name chosen in `saas-brand`, instead of public pages.
+  Everything not in the PRD is asked, not inferred.
+- **Visual identity (step 5):** don't ask for or extract colors and fonts. The
+  identity comes from impeccable's `DESIGN.md`, which exists only after the first
+  web surface (the landing page) is built. Until then, leave `tokens.json` and
+  the palette/typography in `visual-identity.md` as `TODO — filled from
+  DESIGN.md`. Once DESIGN.md exists, copy its colors, font families and files,
+  and the wordmark logo into the kit. Afterwards, colors and fonts change in
+  DESIGN.md first and in `tokens.json` in the same change, so ads and site
+  never drift apart.
+- **Inspiration (step 6):** optional at this point; offer it when content work
+  starts.
 
 ## Rules
 
