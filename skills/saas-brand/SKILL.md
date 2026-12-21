@@ -1,6 +1,6 @@
 ---
 name: saas-brand
-description: Use when a new SaaS or product needs a name, a domain or a look before it goes public, for example "help me name my app", "is this domain available", "check if <name>.com is free", "we need a brand / logo / colors / typography for the landing page", or right after a one-page PRD is confirmed. Generates and screens names (languages, platform trademarks), checks domains through Cloudflare (the user's registrar) plus social handles and trademark searches, and sets the visual identity through impeccable, saved in the brand kit so the landing page and the ads share it. Part of the SaaS dev kit, between saas-prd and saas-validate. Never buys a domain without an explicit yes.
+description: Use when a new SaaS or product needs a name, a domain or a look before it goes public, for example "help me name my app", "is this domain available", "check if postpilot.com is free", "we need a brand / logo / colors / typography for the landing page", or right after a one-page PRD is confirmed. Generates and screens names (languages, platform trademarks), checks domains through Cloudflare (the user's registrar) plus social handles and trademark searches, and sets the visual identity through impeccable, saved in the brand kit so the landing page and the ads share it. Part of the SaaS dev kit, between saas-prd and saas-validate. Never buys a domain without an explicit yes.
 ---
 
 # SaaS Brand
