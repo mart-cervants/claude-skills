@@ -15,7 +15,8 @@ setup, or change it here knowing an upgrade will replace it.
 - After finishing any task, update the log in PROGRESS.md (today's entry: Done ·
   Decided + why · TODO changes · Next) and move the TODO items. Short is fine: the
   reader is a future session that needs the state, not an audit trail.
-- At the end of a session, or when asked, run `handoff` for the full update.
+- When the user signals the end of a session ("that's it for today", "wrap up",
+  "log what we did"), run the `handoff` skill for the full update.
 - Bugs and to-dos live only in docs/TODO.md (IDs T-001…, never reused). When the
   user pastes a bug report, add it there.
 - A decision that should outlast the session goes under "Decisions in force" in
@@ -57,7 +58,9 @@ future session.
   don't use other design skills here, so the design stays one system.
 - Colors and fonts change in DESIGN.md first, then in the brand kit's
   tokens.json in the same change, so ads and the site never drift apart.
-- Domains are checked and bought through Cloudflare. Never register a domain,
+- Domains are checked through Cloudflare's Registrar API, following
+  `saas-brand`'s domain check (also for a quick "is X available?"), and bought
+  by the user in Cloudflare. Never register a domain,
   spend on ads or deploy without an explicit yes from the user naming what and
   how much.
 <!-- saas-kit:end -->
