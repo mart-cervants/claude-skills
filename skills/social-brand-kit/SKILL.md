@@ -66,12 +66,16 @@ workflow, three differences:
 - **Source (step 2):** the product's `docs/PRD.md` (audience, promise, markets,
   languages) and the name chosen in `saas-brand`, instead of public pages.
   Everything not in the PRD is asked, not inferred.
+- **Languages (step 1):** a new product may launch in several languages; list
+  each with its market in the brand profile and give `voice.md` a short section
+  per language. Anti-slop packs are only needed once content work starts.
 - **Visual identity (step 5):** don't ask for or extract colors and fonts. The
-  identity comes from impeccable's `DESIGN.md`, which exists only after the first
-  web surface (the landing page) is built. Until then, leave `tokens.json` and
-  the palette/typography in `visual-identity.md` as `TODO — filled from
-  DESIGN.md`. Once DESIGN.md exists, copy its colors, font families and files,
-  and the wordmark logo into the kit. Afterwards, colors and fonts change in
+  identity comes from impeccable: a seed `DESIGN.md` first (direction chosen, no
+  real tokens), the full one once the first web surface (the landing page) is
+  built. Describe the seed direction in `visual-identity.md`, and **don't create
+  `tokens.json` until the full DESIGN.md exists**: social-visuals reads it, and
+  placeholder values would render wrong. Then copy DESIGN.md's colors, font
+  families and files, and the wordmark logo into the kit. Afterwards, colors and fonts change in
   DESIGN.md first and in `tokens.json` in the same change, so ads and site
   never drift apart.
 - **Inspiration (step 6):** optional at this point; offer it when content work

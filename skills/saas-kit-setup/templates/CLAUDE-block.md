@@ -4,8 +4,9 @@
 Project: {{PROJECT_NAME}} · Docs language: {{DOCS_LANGUAGE}} · Stack: {{STACK}}
 Social brand kit: marketing/social/
 
-This block is managed by the `saas-kit-setup` skill; edit it there and re-run
-setup, or change it here knowing an upgrade will replace it.
+This block is managed by the `saas-kit-setup` skill. The Project / Docs
+language / Stack line is the project's to edit (upgrades keep it); for the rules
+below, change the skill and re-run setup, or know an upgrade replaces them.
 
 ### Memory
 - At session start a hook prints where we left off (docs/PROGRESS.md current

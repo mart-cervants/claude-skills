@@ -52,18 +52,28 @@ non-refundable**; auto-renew is off by default. So:
 
 ### Fallback when the MCP isn't connected
 Say so, then use RDAP, which asks the registry directly:
-`curl -s -o /dev/null -w '%{http_code}' https://rdap.org/domain/<name.tld>`
-→ `404` usually means not registered, `200` means taken. It's a strong hint, not
-a guarantee, and gives no price. Don't type candidate names into registrar
-search boxes on random sites; some log searches, and the ideas aren't the
-user's to leak.
+1. Find the extension's RDAP server in IANA's bootstrap file
+   (`https://data.iana.org/rdap/dns.json`: each entry lists extensions and
+   their server URL). **No server listed → "couldn't verify"** for that
+   extension (common for country codes like `.co` or `.mx`); never read a
+   missing server as "free".
+2. Query the registry's server directly, following redirects:
+   `curl -sL -o /dev/null -w '%{http_code}' '<server>domain/<name.tld>'`
+   → `404` = not registered, `200` = taken, anything else = couldn't verify.
+3. Space requests out (a second apart) and stop on `429`: public RDAP servers
+   rate-limit. Avoid the `rdap.org` redirector for bulk checks for that reason.
+RDAP gives no price: say the price is unknown until the user looks the name up
+in the Cloudflare dashboard. Don't type candidate names into registrar search
+boxes on random sites; some log searches, and the ideas aren't the user's to
+leak.
 
 ## Handles
-For each finalist, check the handle on every network the PRD targets by opening
+After domains narrow the list to 2–3 finalists, check the handle on every network the PRD targets by opening
 the public profile URL (e.g. `instagram.com/<handle>`, `tiktok.com/@<handle>`,
 `x.com/<handle>`, `linkedin.com/company/<handle>`, `facebook.com/<handle>`).
-Many pages need a login or block automated reads: then report **"couldn't
-verify"** for that network instead of guessing, and ask the user to check those
+Many pages need a login or block automated reads, and some (Instagram,
+TikTok) return the same page for real and non-existent handles, so a `200` is
+not evidence either way. Then report **"couldn't verify"** for that network instead of guessing, and ask the user to check those
 in their app. Suggest one consistent fallback pattern (`get<name>`,
 `<name>app`, `<name>hq`) if the exact handle is taken.
 

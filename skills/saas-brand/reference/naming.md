@@ -38,5 +38,12 @@ Drop a name when it fails any of these:
 
 ## Shortlist
 Keep 5–8. For each, one line: style, why it fits the promise, the risk. Then
-run the checks in `domain-check.md` on all of them at once, and present the
-shortlist with the check results so the user picks with facts in hand.
+run the domain checks in `domain-check.md` on all of them at once, and present
+the shortlist with the results so the user picks with facts in hand.
+
+If every `.com` is taken (common; short real words almost always are), say so
+and offer the user three ways forward instead of picking for them: a second
+round weighted toward invented or blended names; a modifier pattern on the
+favorite (`get…`, `try…`, `…app`, `…hq`); or a different extension (`.app`,
+`.co`, a country code) for the favorite, with the trade-off that people
+type `.com` by habit.
