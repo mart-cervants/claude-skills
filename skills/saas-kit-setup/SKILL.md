@@ -124,8 +124,8 @@ session; otherwise it goes in chat or the log.
 
 When the kit block exists with an older version marker (e.g. `v1` → `v2`):
 
-1. Read the current block's `Project / Docs language / Stack` line and keep
-   those values.
+1. Read the current block's `Project / Docs language / Stack` line and its
+   `Social brand kit:` line, and keep those values.
 2. Replace everything between `<!-- saas-kit:start …-->` and
    `<!-- saas-kit:end -->` with the new template, values filled back in. Show
    the user a short diff of the rules that changed. If they edited the block by

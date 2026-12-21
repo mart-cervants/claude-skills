@@ -131,7 +131,7 @@ Decisions in force: short bullets, each linking to its log entry or ARCHITECTURE
 ### 2026-12-21 — <title>
 Done: … · Decided: … (why) · TODO: T-012 done, T-015 added · Next: …
 ```
-Entries older than ~1 month move to `docs/progress-archive/YYYY-MM.md` during handoff.
+Entries older than ~1 month move to `docs/progress-archive/YYYY-MM.md` during handoff (the one extra folder the kit allows).
 
 `docs/TODO.md`: sections Now / Next / Later / Done (recent), each item
 `T-012 · <title> · lane · <one-line context>`. IDs never reused. Bugs reported by
@@ -295,6 +295,22 @@ few realistic prompts per skill, including prompts that should *not* trigger.
   requires the full setup.
 - **Fresh repos only in v1**: setup assumes a new project. An "adopt an existing
   project" path (merging an existing CLAUDE.md/settings, old docs) is later work.
+
+### 5.8 Changes from testing (stage 1)
+
+- **Validation** lives in the PRD's one-page part, so a "stop" verdict has a
+  home: verdict, date, the 3–4 deciding numbers, a link to `ads.md`.
+- **Landing page build** follows impeccable's own build path (comp-first shows
+  three comps, code-first none) and its own finish review instead of the kit's
+  "1–2 mockups" and separate critique/audit passes, which would have doubled
+  its bounded review.
+- **Break-even cost per signup** uses gross margin (price × margin × months ×
+  waitlist→paid), matching meta-campaigns' max CAC.
+- **Trigger checks**: skill-creator's run_eval counts only a first-step skill
+  call, which kit projects never make (the hook points the agent at the memory
+  files first). A turn-level probe with the skills installed triggered on 7 of
+  10 positive prompts and 0 of 2 near-misses; the misses were one-step requests
+  (a quick domain lookup, "log what we did"), now routed by the kit block.
 
 ## 6. Decided during review
 

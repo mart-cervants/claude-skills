@@ -50,8 +50,9 @@ Lane: Product (say so in one line, as the project's rules ask).
    browser; impeccable writes a seed DESIGN.md and stops before building.
 5. **Brand kit** (`reference/identity.md` step 5, social-brand-kit's new-brand
    path) at `marketing/social/` (or the path in the project's CLAUDE.md): copy
-   the kit templates as social-brand-kit does, filling brand profile, voice and
-   guardrails now; `tokens.json` waits for the built landing page.
+   the kit templates as social-brand-kit does, **except `tokens.json`**, which
+   is created once the landing page is built; fill brand profile, voice and
+   guardrails now.
 6. **If the name changed**, update it everywhere it appears: the `# title` and
    the `Project:` line in CLAUDE.md (that line is the project's to edit), the
    PRD, PROGRESS and TODO titles, and the README title.

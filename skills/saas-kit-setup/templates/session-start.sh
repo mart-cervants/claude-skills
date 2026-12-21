@@ -10,6 +10,7 @@ root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 progress="$root/docs/PROGRESS.md"
 todo="$root/docs/TODO.md"
 max_lines=150
+max_chars=9000   # hook output beyond ~10k characters may not reach the session
 
 [ -f "$progress" ] || [ -f "$todo" ] || exit 0
 
@@ -60,8 +61,11 @@ out() {
   fi
 
   # Work committed after the last commit that touched PROGRESS.md was never logged
-  # (e.g. a session ended before handoff). Only checked when PROGRESS.md is in git.
-  if [ -f "$progress" ] && git -C "$root" rev-parse --git-dir >/dev/null 2>&1; then
+  # (e.g. a session ended before handoff). Only checked when PROGRESS.md is in git,
+  # and skipped while PROGRESS.md has uncommitted edits: then the log was updated
+  # but not committed yet, and the commits are most likely already in it.
+  if [ -f "$progress" ] && git -C "$root" rev-parse --git-dir >/dev/null 2>&1 \
+     && git -C "$root" diff --quiet HEAD -- docs/PROGRESS.md 2>/dev/null; then
     last=$(git -C "$root" log -1 --format=%H -- docs/PROGRESS.md 2>/dev/null)
     if [ -n "$last" ]; then
       unlogged=$(git -C "$root" rev-list --count "$last..HEAD" 2>/dev/null || echo 0)
@@ -76,9 +80,11 @@ out() {
 }
 
 full=$(out)
-total=$(printf '%s\n' "$full" | wc -l | tr -d ' ')
-printf '%s\n' "$full" | head -n "$max_lines"
-if [ "$total" -gt "$max_lines" ]; then
-  echo "(… cut at $max_lines lines; read docs/PROGRESS.md for the rest)"
+lines=$(printf '%s\n' "$full" | wc -l | tr -d ' ')
+chars=$(printf '%s\n' "$full" | wc -c | tr -d ' ')
+printf '%s\n' "$full" | head -n "$max_lines" | head -c "$max_chars"
+if [ "$lines" -gt "$max_lines" ] || [ "$chars" -gt "$max_chars" ]; then
+  echo
+  echo "(… cut short; read docs/PROGRESS.md and docs/TODO.md for the rest)"
 fi
 exit 0

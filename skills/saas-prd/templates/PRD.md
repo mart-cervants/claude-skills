@@ -32,13 +32,13 @@ Status: one-page draft · Updated: {{DATE}}
 ### Open questions
 <!-- What we don't know yet and how we'd find out. -->
 
+### Validation
+<!-- Written by saas-validate, whatever the verdict: go / stop / inconclusive, date, the 3–4 numbers that decided it (cost per signup vs break-even, page conversion, signups), and a link to ads.md for the rest. Empty until the test ends. -->
+
 ---
 
 ## Full PRD (after validation says "go")
 <!-- Leave these out of the one-page draft. saas-prd adds them in full mode. -->
-
-### Validation
-<!-- Verdict from saas-validate: go / stop / inconclusive, date, the key numbers, and where the details live (ads.md / results.md). -->
 
 ### Users and jobs
 <!-- Who uses it (roles), and the jobs they hire it for. -->

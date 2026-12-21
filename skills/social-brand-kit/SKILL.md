@@ -72,14 +72,18 @@ workflow, three differences:
 - **Visual identity (step 5):** don't ask for or extract colors and fonts. The
   identity comes from impeccable: a seed `DESIGN.md` first (direction chosen, no
   real tokens), the full one once the first web surface (the landing page) is
-  built. Describe the seed direction in `visual-identity.md`, and **don't create
-  `tokens.json` until the full DESIGN.md exists**: social-visuals reads it, and
-  placeholder values would render wrong. Then copy DESIGN.md's colors, font
+  built. Describe the seed direction in `visual-identity.md`, and in step 4
+  copy every template **except `tokens.json`**: create it only once the full
+  DESIGN.md exists, because social-visuals reads it and the template's
+  placeholder palette would render real ads in the wrong colors. Then copy DESIGN.md's colors, font
   families and files, and the wordmark logo into the kit. Afterwards, colors and fonts change in
   DESIGN.md first and in `tokens.json` in the same change, so ads and site
   never drift apart.
 - **Inspiration (step 6):** optional at this point; offer it when content work
   starts.
+- **CLAUDE.md line (step 4):** a kit project's CLAUDE.md block already has a
+  `Social brand kit:` line; update its path if the kit lives elsewhere instead
+  of adding a second line.
 
 ## Rules
 

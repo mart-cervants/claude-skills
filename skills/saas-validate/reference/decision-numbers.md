@@ -36,7 +36,8 @@ difference.
 
 ## Recording the verdict
 - Campaign detail and numbers stay in `ads.md` / `results.md` (meta-campaigns).
-- `docs/PRD.md` → Validation: verdict, date, the 3–4 numbers that decided it,
-  and a link to `ads.md`.
+- `docs/PRD.md` → Validation (in the one-page part, so it exists for any
+  verdict): verdict, date, the 3–4 numbers that decided it, and a link to
+  `ads.md`. Nothing else from the campaign.
 - `docs/PROGRESS.md`: a log entry, the phase in Current state, and the verdict
   under Decisions in force.

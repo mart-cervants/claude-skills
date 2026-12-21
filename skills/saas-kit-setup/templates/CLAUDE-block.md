@@ -18,6 +18,9 @@ below, change the skill and re-run setup, or know an upgrade replaces them.
   reader is a future session that needs the state, not an audit trail.
 - When the user signals the end of a session ("that's it for today", "wrap up",
   "log what we did"), run the `handoff` skill for the full update.
+- Never put secrets, tokens or personal data in PROGRESS or TODO: the hook
+  prints them into every session. Describe them instead ("rotated the Paddle
+  key").
 - Bugs and to-dos live only in docs/TODO.md (IDs T-001…, never reused). When the
   user pastes a bug report, add it there.
 - A decision that should outlast the session goes under "Decisions in force" in
@@ -44,7 +47,7 @@ bounded passes: build, inspect once, fix everything found in one batch, confirm
 once, stop. Endless self-polishing costs more than it finds.
 
 ### Documents
-The project keeps only: docs/PROGRESS.md, docs/TODO.md, docs/PRD.md,
+The project keeps only: docs/PROGRESS.md (+ docs/progress-archive/), docs/TODO.md, docs/PRD.md,
 docs/ARCHITECTURE.md, docs/features/<slug>.md, docs/RUNBOOK.md, DESIGN.md and
 PRODUCT.md (impeccable), and the brand kit. Plans, summaries and reports go in
 chat or the log, not new files: a file nobody will read again is noise for every

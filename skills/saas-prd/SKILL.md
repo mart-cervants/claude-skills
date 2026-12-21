@@ -88,8 +88,8 @@ Only after validation has a recorded verdict. If there's no verdict, say so and
 ask whether to run `saas-validate` first; writing a full PRD for an unvalidated
 idea is the cost the kit is designed to avoid.
 
-1. Fill **Validation** from the verdict `saas-validate` recorded (link the
-   details; don't copy campaign numbers).
+1. Check that **Validation** (in the one-page part) holds a "go" verdict from
+   `saas-validate`; it's written there, not here.
 2. Interview for users and jobs, user stories, MVP vs later, success metrics
    and non-functional needs. Every story gets acceptance criteria that a test or
    a check can prove, because the build lanes use them as the definition of
