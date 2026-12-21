@@ -31,6 +31,10 @@ It holds no project facts; everything it writes comes from the user's answers.
 | `.claude/settings.json` | `templates/settings.json` (merged) | Registers the hook; superpowers off |
 | `.gitignore` (lines added) | list below | Keeps env and secret files out of git |
 
+The block also names `marketing/social/` as the brand kit's location: that's the
+kit's default, used by the social and brand skills. Nothing is created there now;
+`saas-brand` creates the kit later.
+
 Nothing else. If you're tempted to add a file, it needs a reader in a future
 session; otherwise it goes in chat or the log.
 
@@ -40,7 +44,8 @@ session; otherwise it goes in chat or the log.
    - Is this a git repo? If not, offer `git init`.
    - Does `CLAUDE.md` already contain `<!-- saas-kit:start`? Then go to
      **Upgrade** below instead.
-   - v1 assumes a new project. If the repo already has substantial code, docs or
+   - v1 assumes a new project. A README, license or `.gitignore` alone still
+     counts as new. If the repo already has application code, project docs or
      its own `.claude/settings.json` hooks, say that adopting an existing project
      isn't supported yet, and ask whether to continue carefully (merge, never
      overwrite) or stop.
@@ -48,7 +53,11 @@ session; otherwise it goes in chat or the log.
 2. **Ask three things**, one message:
    - Project name (a working name is fine; `saas-brand` may change it later).
    - Language for the project's docs (e.g. English, Mexican Spanish). The kit's
-     skills are in English; the project's documents follow the user.
+     skills are in English; the project's documents follow the user. One
+     exception: keep the section headings of PROGRESS.md and TODO.md in English
+     (`## Current state`, `## Log`, `## Now`, `## Next`, …), because the startup
+     hook finds sections by those exact headings. Everything under them is
+     written in the docs language.
    - Stack, only if already decided. Default: `not chosen (decided after
      validation)`. Don't push for one: the kit decides the stack after demand is
      proven.
@@ -57,7 +66,12 @@ session; otherwise it goes in chat or the log.
    say plainly that `.claude/settings.json` will turn the superpowers plugin off
    for this project (the kit's skills replace its interview and planning, and
    superpowers would otherwise take over small tasks). That setting changes the
-   user's tools in this project, so it needs their yes.
+   user's tools in this project, so it needs their yes. If they say no to that
+   part only, set everything else up, leave `enabledPlugins` out of the
+   settings, and change the two places that mention it (the block's
+   "Superpowers is turned off here" line becomes "Superpowers stays on; the
+   lanes in this block still decide how much process a task gets", and the
+   first log entry drops "superpowers turned off").
 
 4. **Create the files.** Copy each template and fill the placeholders:
    `{{PROJECT_NAME}}`, `{{DOCS_LANGUAGE}}`, `{{STACK}}`, `{{DATE}}` (today,
@@ -65,7 +79,8 @@ session; otherwise it goes in chat or the log.
    - `CLAUDE.md`: if it exists, append the block at the end; otherwise create the
      file with a `# <project name>` title and the block.
    - Copy the hook to `.claude/hooks/session-start.sh` and `chmod +x` it.
-   - `.claude/settings.json`: merge, never replace. Add the SessionStart entry if
+   - `.claude/settings.json`: if it doesn't exist, create it from the template.
+     If it does, merge, never replace: add the SessionStart entry if
      no entry already runs `session-start.sh`; set
      `enabledPlugins["superpowers@claude-plugins-official"] = false`. Keep every
      other key as it was. Validate the result parses as JSON.
@@ -74,17 +89,26 @@ session; otherwise it goes in chat or the log.
      `.claude/settings.local.json`, `.DS_Store`.
 
 5. **Check the tools the kit relies on**, and report; don't fail.
-   - **Cloudflare MCP** (domain checks in `saas-brand`): is a `cloudflare` server
-     available in this project (`claude mcp list`, or tools named `*cloudflare*`
-     in the session)? If not, give the command for the user to run:
+   - **Cloudflare MCP** (domain checks in `saas-brand`): look first for tools
+     named `*cloudflare*` in this session; if there are none, `claude mcp list`
+     (it health-checks every server, so it can take 30s or more, and skips some
+     in an untrusted folder). If no `cloudflare` server, give the command for the
+     user to run:
      `claude mcp add --transport http --scope user cloudflare https://mcp.cloudflare.com/mcp`
      (or `--scope project` to keep it to this repo). The first use asks them to
      sign in to Cloudflare.
    - **impeccable plugin** (design in `saas-brand` and `saas-validate`): enabled
      in `~/.claude/settings.json` `enabledPlugins` (`impeccable@impeccable`)?
-     If not, say how to install it from its marketplace.
-   - **meta-campaigns, social-visuals, social-brand-kit** skills: installed? They
-     come from the same plugin as this kit.
+     If not, tell the user to install it with `/plugin` (marketplace
+     `impeccable`, plugin `impeccable@impeccable`).
+   - **The kit's own skills and the ones it hands work to**: `saas-prd`,
+     `saas-brand`, `saas-validate`, `handoff`, `meta-campaigns`,
+     `social-visuals`, `social-brand-kit`. Check the session's available skills
+     list (most reliable), else `~/.claude/skills/` and the installed plugins.
+     For any that's missing, say so and how to add it: install the
+     `claude-skills` plugin, or symlink each skill folder from the user's
+     claude-skills repo into `~/.claude/skills/`. A missing `saas-prd` matters
+     most, since it's the next step.
 
 6. **Prove the hook works.** Run
    `CLAUDE_PROJECT_DIR="$PWD" bash .claude/hooks/session-start.sh` and show the
@@ -116,7 +140,7 @@ Same version → nothing to do; say so.
 
 - Never overwrite user content: merge settings, append to CLAUDE.md, add to
   `.gitignore`.
-- Don't write project facts you weren't told. Leave the template's placeholders
-  as `not chosen` rather than guessing.
+- Don't write project facts you weren't told. An unknown stack is written as
+  `not chosen (decided after validation)`, never a guess.
 - The hook must stay read-only and fast: it prints, it never edits or calls the
   network.

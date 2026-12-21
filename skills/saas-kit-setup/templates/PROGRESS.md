@@ -1,7 +1,7 @@
 # Progress — {{PROJECT_NAME}}
 
 ## Current state
-<!-- Rewritten at every handoff. Keep it under ~25 lines: the startup hook prints it each session. -->
+<!-- Rewritten at every handoff. Keep it under ~25 lines: the startup hook prints it each session. Keep the "## …" headings in English (the hook reads them); write the content in the docs language. -->
 Phase: idea · Stack: {{STACK}} · Next: one-page PRD (saas-prd)
 
 ### Decisions in force
