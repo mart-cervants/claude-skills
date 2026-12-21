@@ -20,32 +20,46 @@ The interview is the valuable part: the user wants every important detail asked
 before anything is written. The document is short because the thinking was
 done in the conversation.
 
-Template: `templates/PRD.md`. Copy it to `docs/PRD.md` on first use.
+Template: `templates/PRD.md`. On first use copy its **One page** part to
+`docs/PRD.md`; the Full PRD sections are added only in full mode. The title
+uses the working name; `saas-brand` updates it if the name changes.
+
+One marker for anything not confirmed by the user: `(unconfirmed)`. That
+covers your proposals, your inferences and lists you built from a blanket
+answer ("anything else is out of scope"). The read-back in step 4 is where
+the user confirms them and the markers come off.
 
 ## Interview
 
 - Ask **one question at a time**, each built on the last answer or on something
   you found. Say why you're asking when it isn't obvious ("this decides whether
   the landing page talks to agencies or to solo creators").
-- Cover, in roughly this order: the problem and today's workaround → who it's
+- Cover, in roughly this order: the idea in one sentence → the problem and
+  today's workaround → who it's
   for (narrow; markets and languages) → the promise → core features → what's
   out → price → outside dependencies and access risks → open questions.
 - Push gently on vague answers: "everyone who posts on social media" becomes a
   reachable first audience; "lots of features" becomes the 3–5 the promise
-  needs.
+  needs; a price "per account" gets a definition (a client? one social
+  profile? a seat?), since that's ambiguous in almost every SaaS.
 - When the user says "you decide" or "what do you think?", propose something
-  concrete with your reason, and mark it as your proposal until they accept.
+  concrete with your reason, and mark it `(unconfirmed)` until they accept.
 - You may research (competitors, platform rules, typical prices) to make better
-  proposals. Cite what you found; never present a guess as a fact.
+  proposals. Never present a guess as a fact. Sources go in chat, except the
+  dependencies table, which keeps one link per row so a later session can
+  re-check it.
 
 ### Outside dependencies get a real check
 
 Products built on other platforms (social networks, payment providers, AI APIs)
 live or die by access. For each one, find out from current official docs what
 it takes: an app review, how long reviews usually take, a paid API tier, rate
-limits, terms that forbid the use case. Write the fallback too (e.g. an interim
-third-party provider that already has access, and whether its terms allow
-reselling). A blocker here can change the promise, so it belongs in the PRD
+limits, terms that forbid the use case. Official docs rarely state review
+times: if they don't, write it as an open question, not a number from a forum.
+Write the fallback too (e.g. an interim third-party provider that already has
+access): whether its terms allow reselling, and **its cost per customer
+compared with the price guess**. A fallback that costs more per customer than
+the product charges isn't a fallback, and that changes the price or the plan. A blocker here can change the promise, so it belongs in the PRD
 before the landing page exists.
 
 ## One-page mode
@@ -54,12 +68,19 @@ before the landing page exists.
    over.
 2. Interview until every one-page section has a confirmed answer or a clearly
    marked open question.
-3. Write the **One page** part of the template only. Mark anything the user
-   didn't confirm as `(inferred)`. Set `Status: one-page draft`.
-4. Read it back as a short summary and ask what's wrong or missing. When they
-   confirm, set `Status: one-page confirmed`.
-5. Log it in `docs/PROGRESS.md` (see the project's CLAUDE.md) and point to the
-   next step: `saas-brand` (name, domain, look).
+3. Write the **One page** part only, with `(unconfirmed)` where it applies.
+   Set `Status: one-page draft`.
+4. Read it back as a short summary and ask what's wrong or missing, including
+   every `(unconfirmed)` item. When they confirm, remove the markers and set
+   `Status: one-page confirmed`. If they can't confirm now, it stays a draft;
+   the next session starts from this read-back.
+5. Update memory:
+   - `docs/PROGRESS.md`: today's log entry (extend it if one exists), with key
+     findings such as access blockers under Done or Decided; and the `Next:` in
+     Current state.
+   - `docs/TODO.md`: the PRD item to Done when confirmed (or Now while waiting),
+     and a new item `· Name, domain and look · Product · run saas-brand`.
+   Point to the next step: `saas-brand`.
 
 ## Full mode
 

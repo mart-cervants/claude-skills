@@ -1,7 +1,7 @@
 # PRD — {{PRODUCT_NAME}}
 
 Status: one-page draft · Updated: {{DATE}}
-<!-- Status moves: one-page draft → one-page confirmed → full (after "go"). Mark anything not confirmed by the user as (inferred). -->
+<!-- Status moves: one-page draft → one-page confirmed → full (after "go"). Mark anything the user hasn't confirmed as (unconfirmed). The name is a working name until saas-brand. -->
 
 ## One page
 
@@ -27,7 +27,7 @@ Status: one-page draft · Updated: {{DATE}}
 <!-- Plan(s) and monthly price, and the reasoning (what alternatives cost). saas-validate uses this for the break-even cost per signup. -->
 
 ### Outside dependencies and access risks
-<!-- Every platform, API or provider the product needs, what access requires (approval, review time, paid tier), and the fallback (e.g. an interim third-party provider). These can change what we promise. -->
+<!-- Table: platform · what we need · access required (approval, review time if documented, paid tier) · risk · source link. Then the fallback (e.g. an interim third-party provider): terms, and its cost per customer vs the price guess. These can change what we promise. -->
 
 ### Open questions
 <!-- What we don't know yet and how we'd find out. -->

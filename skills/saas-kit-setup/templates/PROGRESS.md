@@ -9,7 +9,7 @@ Phase: idea · Stack: {{STACK}} · Next: one-page PRD (saas-prd)
 - (none yet)
 
 ## Log
-<!-- Newest first. One entry per session: "### YYYY-MM-DD — <title>", then Done / Decided (why) / TODO / Next. Entries older than ~1 month move to docs/progress-archive/YYYY-MM.md. -->
+<!-- Newest first. One entry per day: "### YYYY-MM-DD — <title>" (a second session the same day extends it), then Done / Decided (why) / TODO / Next. Entries older than ~1 month move to docs/progress-archive/YYYY-MM.md. -->
 
 ### {{DATE}} — Kit set up
 Done: saas-kit set up (CLAUDE.md block, PROGRESS/TODO, startup hook; superpowers turned off for this project).

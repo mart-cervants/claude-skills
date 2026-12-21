@@ -22,7 +22,9 @@ Things to look for:
   account types). Don't promise them on the landing page.
 - **An interim provider** (a third-party service that already has access) to
   launch or validate before your own approvals. Read its terms for reselling or
-  white-labeling, its price per account, and what happens if it changes. Note it
+  white-labeling, its price per account compared with the product's price per
+  customer (a fallback that costs more than the customer pays breaks the
+  price), and what happens if it changes. Note it
   as a dependency to replace later.
 
 Output: the table in the PRD's dependencies section (update it in place), and
