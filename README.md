@@ -21,6 +21,11 @@ ln -s "$(pwd)/skills/<skill-name>" ~/.claude/skills/<skill-name>
 
 | Skill | What it does |
 |---|---|
+| `saas-kit-setup` | SaaS dev kit, step 0: sets a new project up with always-on working rules in `CLAUDE.md` (task-size lanes, memory rules), `docs/PROGRESS.md` + `docs/TODO.md`, a session-start hook that prints where the work stands, and superpowers turned off for that project. |
+| `handoff` | End-of-session update of `docs/PROGRESS.md` (log entry, current state, decisions) and `docs/TODO.md`, so the next session starts where this one stopped. Works in any repo. |
+| `saas-prd` | One file, `docs/PRD.md`: a one-page PRD before validation, the full PRD (stories with acceptance criteria, metrics, non-functional needs) only after "go". Detailed interview, no invented facts. |
+| `saas-brand` | Name ideas screened for languages and platform trademarks, domain checks through Cloudflare's Registrar API (never buys without an explicit yes), handle and trademark checks, and the visual identity via impeccable, stored in the brand kit. |
+| `saas-validate` | Demand test before building: platform access check, landing page + waitlist with the price visible, go/stop numbers (break-even cost per signup) fixed before spending, a disposable landing page built with impeccable, ads via `meta-campaigns`, verdict recorded. |
 | `social-brand-kit` | Set up and locate the per-project brand kit (brand profile, voice, guardrails, pillars, visual tokens, inspiration) by reading a website, social page or description; shared anti-slop quality rules (general + per-language packs). |
 | `content-ideas` | Build a sourced, scored, format-aware backlog of post ideas for any brand from the user's raw inputs, conversations, guided research and analyzed inspiration (no ideas without a source; patterns, never copied content). |
 | `facebook-page-content` | Plan, write, review and schedule Facebook Page posts for any brand (monthly calendar, copy in the brand voice and language, anti-slop gate) via the Metricool MCP; nothing goes out unapproved. |
@@ -34,5 +39,9 @@ ln -s "$(pwd)/skills/<skill-name>" ~/.claude/skills/<skill-name>
 | `saleshandy-review-metrics` | Diagnose underperforming sequences from stats and recommend a concrete fix. |
 | `saleshandy-verify-emails` | Verify/reveal lead emails and check DNC suppression before outreach. |
 | `trulyinbox-manager` | Read-only warmup/deliverability/DNS health reporting for TrulyInbox-managed email accounts. |
+
+### SaaS dev kit
+
+Order: `saas-kit-setup` → `saas-prd` (one page) → `saas-brand` → `saas-validate` → on "go", `saas-prd` (full) → architecture and building (stage 2, not built yet). `handoff` closes any session. Small daily work runs on the lanes the setup writes into the project's `CLAUDE.md`, not on a skill. Design: [`docs/saas-dev-kit-design.md`](docs/saas-dev-kit-design.md). Relies on the impeccable plugin (design) and the Cloudflare MCP (domains).
 
 Each skill's `SKILL.md` documents its own setup (API keys, config file locations, etc.) — none of that lives in this README to avoid duplication drift.

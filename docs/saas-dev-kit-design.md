@@ -193,11 +193,15 @@ name, a domain and a look before anything public exists.
    - `DESIGN.md` (impeccable's file) is the design system for web surfaces.
    - The brand kit (`social-brand-kit` format: brand profile, voice,
      `visual-identity.md`, `tokens.json`) holds voice and the tokens that
-     `social-visuals` needs for ads. saas-brand writes both in one step; the
-     CLAUDE.md block says "colors/fonts change in DESIGN.md first, then
-     tokens.json in the same change".
-   - impeccable's `PRODUCT.md` is kept to a few lines pointing at `docs/PRD.md`
-     instead of repeating it.
+     `social-visuals` needs for ads. The CLAUDE.md block says "colors/fonts
+     change in DESIGN.md first, then tokens.json in the same change".
+   - impeccable's `PRODUCT.md` is written by its `init` from `docs/PRD.md`,
+     which stays the product source.
+   - **Found while building:** impeccable writes `DESIGN.md` only at the end of
+     building the first surface, by design. So saas-brand locks the direction
+     (impeccable's direction round for the landing page's first viewport),
+     saas-validate builds the landing page and gets DESIGN.md, and the brand
+     kit's `visual-identity.md` / `tokens.json` are filled from it then.
    `social-brand-kit` gains a "new brand, nothing to read yet" path for this.
 5. Records name, domain status and identity choice in PROGRESS.
 
