@@ -197,11 +197,14 @@ name, a domain and a look before anything public exists.
      change in DESIGN.md first, then tokens.json in the same change".
    - impeccable's `PRODUCT.md` is written by its `init` from `docs/PRD.md`,
      which stays the product source.
-   - **Found while building:** impeccable writes `DESIGN.md` only at the end of
-     building the first surface, by design. So saas-brand locks the direction
-     (impeccable's direction round for the landing page's first viewport),
-     saas-validate builds the landing page and gets DESIGN.md, and the brand
-     kit's `visual-identity.md` / `tokens.json` are filled from it then.
+   - **Found while building and testing:** saas-brand uses impeccable's seed
+     mode (`/impeccable document --seed`, first surface = the landing page): the
+     user locks a direction in impeccable's decision page and it writes a seed
+     DESIGN.md without building anything. saas-validate then builds the landing
+     page in that world, and impeccable's own finish writes DESIGN.md with real
+     tokens; only then is the brand kit's `tokens.json` created from it.
+     Brand commitments are collected before impeccable's `init`, which records
+     them but doesn't ask for visual preferences itself.
    `social-brand-kit` gains a "new brand, nothing to read yet" path for this.
 5. Records name, domain status and identity choice in PROGRESS.
 
