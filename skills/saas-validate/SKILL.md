@@ -15,8 +15,9 @@ that decide it are written down before any money is spent.
 Nothing here builds the product. The landing page is disposable; the stack is
 chosen only after "go".
 
-Inputs: `docs/PRD.md` (one-page, confirmed), the brand kit and the locked
-design direction from `saas-brand`. Missing either → say which and point to the
+Inputs: `docs/PRD.md` with `Status: one-page confirmed`, and the name, brand
+kit and seed DESIGN.md from `saas-brand`. Steps 1–3 need only the PRD; the
+design is needed from step 4. Missing something → say which and point to the
 skill that makes it.
 
 ## Reference files
@@ -32,19 +33,20 @@ skill that makes it.
 
 ## Workflow
 
-1. **Access check** (`reference/access-check.md`). Update the PRD's
-   dependencies table. If a blocker removes part of the promise, fix the PRD
-   first: the page must not promise what the product can't get access to.
+1. **Access check** (`reference/access-check.md`). Usually a re-check of the
+   PRD's dependencies table. If a blocker removes part of the promise, or the
+   fallback costs more per customer than the price, decide with the user before
+   step 2 (their confirmed promise and price only change with their yes).
 2. **Lead capture** (`reference/lead-capture.md`). Default: landing page +
    waitlist with the price visible; ask whether to add a refundable founding
    spot.
 3. **Decision numbers** (`reference/decision-numbers.md`). Set them with the
    user and write them into `ads.md` (create it via meta-campaigns' template;
    conversion event = landing-page signup). No spend until they're written.
-4. **Landing page** (`reference/landing-checklist.md`). Content first, then
-   design with impeccable from the locked direction, then build, one critique
-   and audit pass, and the pre-launch check. Deploy only on the user's yes.
-   After DESIGN.md exists, sync the brand kit's tokens (saas-brand's identity
+4. **Landing page** (`reference/landing-checklist.md`), Feature lane. Content
+   approved first, then impeccable builds it in the seed world and runs its own
+   finish (DESIGN.md with real tokens), then the pre-launch check. Deploy only on
+   the user's yes. Then sync the brand kit's tokens (saas-brand's identity
    step 6).
 5. **Run the test.** Hand over to `meta-campaigns` (it confirms the ad account
    and gets approval for every change that spends money) with creatives from

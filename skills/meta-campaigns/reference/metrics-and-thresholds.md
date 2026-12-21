@@ -52,11 +52,12 @@ When the product doesn't exist yet and the test collects signups on a landing
 page, there's no sale to attribute. Work the break-even from the price instead:
 
 ```
-break_even_cost_per_signup = monthly_price × months_a_customer_stays × waitlist→paid_rate
+break_even_cost_per_signup = monthly_price × gross_margin × months_a_customer_stays × waitlist→paid_rate
 ```
 
-Example of the form only: 15/month × 6 months × 5% = 4.50 per signup. All three
-inputs are **assumptions** until launch; say so in `ads.md`.
+Gross profit, not revenue, like max CAC above. Example of the form only:
+15/month × 80% × 6 months × 5% = 3.60 per signup. All four inputs are
+**assumptions** until launch; say so in `ads.md`.
 
 Two more numbers, also fixed before spending:
 

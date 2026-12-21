@@ -10,14 +10,20 @@ file is the SaaS checklist.
 | Number | How to set it |
 |---|---|
 | **Budget cap** | The most the user is willing to lose on learning this. Total, not daily. |
-| **Window** | Usually 7–14 days; long enough to reach the minimum data. |
-| **Break-even cost per signup** | price/month × months a customer stays × waitlist→paid rate. All three are assumptions; write them down as such. |
+| **Window** | Whole weeks (7 or 14 days), as meta-campaigns requires, long enough to reach the minimum data. |
+| **Break-even cost per signup** | price/month × gross margin × months a customer stays × waitlist→paid rate. Gross profit, not revenue, matching meta-campaigns' max CAC. SaaS margin is often ~70–85%; until the costs are known (API and provider fees per customer!) it's an assumption, written as one. |
 | **Target cost per signup** | At or below break-even. |
 | **Page conversion floor** | Signups ÷ landing views. Below it, fix the page before judging the idea. |
 | **Minimum data** | Enough landing views and signups per angle to judge (meta-campaigns' minimums). If the budget can't reach it, say so up front: the result will be directional. |
-| **Go** | e.g. ≥ N signups at ≤ target cost, page conversion ≥ floor (and founding spots ≥ M if used). |
-| **Stop** | Budget spent, minimum data reached, cost per signup well above break-even across angles. |
+| **Go** | ≥ N signups at ≤ target cost, page conversion ≥ floor (and founding spots ≥ M if used). Set N so it's both judgeable (roughly 20–30 signups per ad set, meta-campaigns' minimum) and reachable (no more than the round's budget ÷ target cost). If those can't both hold, the result will be directional; say so before spending. |
+| **Stop** | The budget of the current round spent (the cap, or the first round if part is held in reserve), minimum data reached, cost per signup well above break-even across ad sets. |
 | **Inconclusive** | Minimum data not reached. A valid result: change one thing (angle, offer, page) or stop; don't call it a win. |
+
+## Markets and languages
+Several markets or languages: each is its own ad set only if every ad set can
+reach the minimum data; otherwise test the lead market first and keep the other
+for a second round. Same angle across markets, so the market is the only
+difference.
 
 ## Reading the result
 - Cost per signup, not the signup total: totals grow with spend.

@@ -37,7 +37,7 @@ numbers as data arrives. Keep this file free of secrets (no tokens).
 - Max CAC (break-even): <...>   Target CAC: <...>   Target LTV:CAC: <3>
 - Break-even ROAS: <1 ÷ margin>
 - Break-even cost per conversation: <...>
-- Pre-launch product (waitlist) instead: price <...>/mo × months kept <...> × waitlist→paid <rate>
+- Pre-launch product (waitlist) instead: price <...>/mo × gross margin <...> × months kept <...> × waitlist→paid <rate>
   = break-even cost per signup <...>   Page conversion floor (signups ÷ landing views): <...>
 
 ## Audiences
