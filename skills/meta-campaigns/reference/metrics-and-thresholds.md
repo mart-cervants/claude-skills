@@ -46,6 +46,33 @@ loses money no matter how good the CTR looks.
 Early on the rates are guesses. Mark them **assumption**, and update after
 every ~10–20 conversations handled.
 
+### Pre-launch products (waitlist signups)
+
+When the product doesn't exist yet and the test collects signups on a landing
+page, there's no sale to attribute. Work the break-even from the price instead:
+
+```
+break_even_cost_per_signup = monthly_price × gross_margin × months_a_customer_stays × waitlist→paid_rate
+```
+
+Gross profit, not revenue, like max CAC above. Example of the form only:
+15/month × 80% × 6 months × 5% = 3.60 per signup. All four inputs are
+**assumptions** until launch; say so in `ads.md`.
+
+Two more numbers, also fixed before spending:
+
+- **Page conversion** = signups ÷ landing-page views. Below a floor (an
+  orientation of roughly 3–5% for paid cold traffic; the project sets its own),
+  fix the page or the offer before judging the idea: the ad worked, the page
+  didn't.
+- **Founding-spot rate** (optional): signups who pay a refundable deposit. The
+  strongest pre-launch signal, because people paid; read it even when the count
+  is small.
+
+Reaching "go" ends the test. Spending more afterwards is a separate decision
+(growing the waitlist) with its own budget, and signups go stale if launch is
+months away.
+
 ## 3. Metrics: what each is for
 
 | Metric | Reading | Caution |

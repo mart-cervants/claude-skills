@@ -1,7 +1,7 @@
 {
   "name": "claude-skills",
-  "version": "1.0.0",
-  "description": "Personal collection of Claude Code skills — Google Ads campaign management, Saleshandy outreach, TrulyInbox warmup monitoring, and social media content for any brand (brand kit, idea backlog, Facebook posts, visuals).",
+  "version": "1.1.0",
+  "description": "Personal collection of Claude Code skills: a SaaS dev kit (project setup with lanes and memory, PRD, naming/domain/brand, demand validation, handoff), Google Ads and Meta ads campaigns, Saleshandy outreach, TrulyInbox warmup monitoring, and social media content for any brand (brand kit, idea backlog, Facebook posts, visuals).",
   "author": {
     "name": "mart-cervants"
   }

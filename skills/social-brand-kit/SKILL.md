@@ -1,6 +1,6 @@
 ---
 name: social-brand-kit
-description: Use when setting up social media content work for any brand, business or page — creates and maintains the per-project "brand kit" (brand profile, voice, guardrails, pillars, visual identity, inspiration, backlog) inside the project, by reading a website, social page or description and confirming it with the user. Also the shared reference for how the other social skills (content-ideas, facebook-page-content, social-visuals) find and use the kit. Use first on any new brand, or when the kit is missing or outdated.
+description: Use when setting up social media content work for any brand, business or page — creates and maintains the per-project "brand kit" (brand profile, voice, guardrails, pillars, visual identity, inspiration, backlog) inside the project, by reading a website, social page or description (or, for a brand that doesn't exist yet, the product's PRD and saas-brand) and confirming it with the user. Also the shared reference for how the other social skills (content-ideas, facebook-page-content, social-visuals) find and use the kit. Use first on any new brand, or when the kit is missing or outdated.
 ---
 
 # Social Brand Kit
@@ -56,6 +56,34 @@ Read `reference/kit-structure.md` for the folder layout and what each file is fo
    them).
 7. **Report** what was created, what's still `TODO`, and the next step
    (`content-ideas` → `facebook-page-content`).
+
+### New brand (nothing to read yet)
+
+When the brand is being created rather than described, usually a new product
+going through `saas-brand`, there's no website or page to learn from. Same
+workflow, three differences:
+
+- **Source (step 2):** the product's `docs/PRD.md` (audience, promise, markets,
+  languages) and the name chosen in `saas-brand`, instead of public pages.
+  Everything not in the PRD is asked, not inferred.
+- **Languages (step 1):** a new product may launch in several languages; list
+  each with its market in the brand profile and give `voice.md` a short section
+  per language. Anti-slop packs are only needed once content work starts.
+- **Visual identity (step 5):** don't ask for or extract colors and fonts. The
+  identity comes from impeccable: a seed `DESIGN.md` first (direction chosen, no
+  real tokens), the full one once the first web surface (the landing page) is
+  built. Describe the seed direction in `visual-identity.md`, and in step 4
+  copy every template **except `tokens.json`**: create it only once the full
+  DESIGN.md exists, because social-visuals reads it and the template's
+  placeholder palette would render real ads in the wrong colors. Then copy DESIGN.md's colors, font
+  families and files, and the wordmark logo into the kit. Afterwards, colors and fonts change in
+  DESIGN.md first and in `tokens.json` in the same change, so ads and site
+  never drift apart.
+- **Inspiration (step 6):** optional at this point; offer it when content work
+  starts.
+- **CLAUDE.md line (step 4):** a kit project's CLAUDE.md block already has a
+  `Social brand kit:` line; update its path if the kit lives elsewhere instead
+  of adding a second line.
 
 ## Rules
 

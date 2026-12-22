@@ -15,9 +15,9 @@ numbers as data arrives. Keep this file free of secrets (no tokens).
 - Payment method and spending limit set: <yes/no>
 
 ## Goal
-- Single conversion event: <WhatsApp conversation | booked call | form>
+- Single conversion event: <WhatsApp conversation | booked call | form | landing-page signup (waitlist)>
 - Objective used in Meta: <...>
-- Destination: <wa.me link | booking URL>  (opens correctly on a phone: yes/no)
+- Destination: <wa.me link | booking URL | landing page URL>  (opens correctly on a phone: yes/no)
 - Tracking: <pixel / Conversions API / none> — events available: <...>
 
 ## Offer
@@ -37,6 +37,8 @@ numbers as data arrives. Keep this file free of secrets (no tokens).
 - Max CAC (break-even): <...>   Target CAC: <...>   Target LTV:CAC: <3>
 - Break-even ROAS: <1 ÷ margin>
 - Break-even cost per conversation: <...>
+- Pre-launch product (waitlist) instead: price <...>/mo × gross margin <...> × months kept <...> × waitlist→paid <rate>
+  = break-even cost per signup <...>   Page conversion floor (signups ÷ landing views): <...>
 
 ## Audiences
 - Cold: <location, age, language, interests/job titles, exclusions>

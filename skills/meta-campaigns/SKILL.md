@@ -90,7 +90,7 @@ with the user before anything else.
    assumptions marked, audiences, and the decision rules. Compute break-even
    and target numbers (`reference/metrics-and-thresholds.md`). Show and get OK.
 3. **Readiness check.** Account active and in the right currency; Page linked;
-   destination works (WhatsApp link/booking opens on a phone); tracking in
+   destination works (WhatsApp link/booking/landing page opens on a phone); tracking in
    place for the chosen event, or the plan uses an objective that doesn't need it
    (see "Objective selection"); payment method and spending limit set. List gaps
    as tasks; do not launch with gaps that make the result unreadable.
@@ -128,7 +128,7 @@ Choose the objective by what the account can actually optimize and measure:
   (Click-to-WhatsApp/Messenger). Commonly said not to need a pixel (not
   re-verified against Meta's docs; confirm in Ads Manager when building); judge
   conversation quality by hand early.
-- Booked call / form → needs the event tracked (pixel or Conversions API); with
+- Booked call / form / waitlist signup → needs the event tracked (pixel or Conversions API); with
   few events, optimization is weak. Start upstream (conversations or landing
   views) and move down as events accumulate.
 - Traffic/clicks → cheap, fast data, but the easiest to fool (accidental taps,
