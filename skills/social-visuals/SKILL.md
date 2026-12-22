@@ -39,6 +39,7 @@ the user for them or use the defaults in `tokens.json` and say so.
 | `templates/post-card.html` | The default card template (square / portrait / Reel frame) |
 | `scripts/serve_editor.mjs` + `templates/editor.html` | Local review/edit canvas: live preview, drag/resize/snap, layers, fit warnings, approve, save, render |
 | `scripts/render_cards.mjs` | Batch rendering with safety checks (see `SETUP.md`) |
+| `reference/reels.md` + `templates/reel-scene.html` + `scripts/render_reel.mjs` | Silent or narrated animated Reels (9:16) from a storyboard, with no AI video model |
 | `SETUP.md` | First run (renderer and optional MCPs) |
 
 ## Workflow

@@ -103,7 +103,9 @@ svg{overflow:visible}
     const add = (cls, html, css) => { const d = document.createElement('div'); d.className = 'abs ' + cls; d.innerHTML = html; d.style.cssText += css; S.el.appendChild(d); return d; };
     if (sc.type === 'steps') {
       const n = sc.items.length, intro = sc.intro ?? 1.2, dwell = sc.dwell ?? 3.0, hold = sc.hold ?? 1.5;
-      S.dur = sc.dur ?? (intro + n * dwell + hold); S.intro = intro; S.dwell = dwell; S.hold = hold; S.n = n;
+      // each item may carry its own "dwell" (seconds on screen) so a step can last as long as its narration
+      S.starts = []; let tc = intro; sc.items.forEach(it => { S.starts.push(tc); tc += (it.dwell ?? dwell); }); S.endSteps = tc;
+      S.dur = sc.dur ?? (tc + hold); S.intro = intro; S.dwell = dwell; S.hold = hold; S.n = n;
       S.kicker = add('kicker', esc(sc.kicker), `left:${ML}px;top:${TOP}px`);
       const ts = sc.titleSize || 64;
       S.title = add('title', hl(sc.title), `left:${ML}px;top:${TOP + 62}px;width:${W - 2 * ML}px;font-size:${ts}px`);
@@ -159,12 +161,12 @@ svg{overflow:visible}
       if (S.sc.type === 'steps') {
         const e = ease(lt / 0.7);
         S.kicker.style.opacity = e; S.title.style.opacity = e; S.title.style.transform = `translateY(${(1 - e) * 24}px)`;
-        const cur = clamp(Math.floor((lt - S.intro) / S.dwell), -1, S.n - 1);
-        const holding = lt >= S.intro + S.n * S.dwell;
+        const cur = S.starts.reduce((a, st, i) => lt >= st ? i : a, -1);
+        const holding = lt >= S.endSteps;
         S.items.forEach((it, i) => {
-          const ti = S.intro + i * S.dwell, p = ease((lt - ti) / 0.55), p2 = ease((lt - ti - 0.18) / 0.55);
+          const ti = S.starts[i], p = ease((lt - ti) / 0.55), p2 = ease((lt - ti - 0.18) / 0.55);
           const dimTarget = (i < cur && !holding) ? 0.55 : 1;
-          const dimStart = S.intro + (i + 1) * S.dwell;
+          const dimStart = S.starts[i + 1] ?? S.endSteps;
           const dim = holding ? 1 : (i < cur ? 1 - (1 - dimTarget) * ease((lt - dimStart) / 0.5) : 1);
           const o = p * (holding ? 1 : dim);
           it.circle.style.opacity = o; it.circle.style.transform = `scale(${0.7 + 0.3 * p})`; it.circle.style.transformOrigin = '50% 50%';
@@ -173,7 +175,7 @@ svg{overflow:visible}
           it.detail.style.opacity = p2 * (holding ? 1 : dim); it.detail.style.transform = `translateY(${(1 - p2) * 18}px)`;
         });
         S.conns.forEach((cn, i) => {
-          const tt = S.intro + (i + 1) * S.dwell - 0.35, pr = ease((lt - tt) / 0.5);
+          const tt = S.starts[i + 1] - 0.35, pr = ease((lt - tt) / 0.5);
           cn.line.style.strokeDashoffset = cn.L * (1 - pr); cn.line.style.opacity = pr > 0 ? 1 : 0; cn.head.style.opacity = pr > 0.92 ? 1 : 0;
         });
       } else if (S.sc.type === 'outro') {

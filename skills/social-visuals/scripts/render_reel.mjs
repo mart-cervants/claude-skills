@@ -20,8 +20,9 @@ const kit = path.resolve(opt('kit', ''));
 const sb = opt('storyboard', '');
 const out = path.resolve(opt('out', ''));
 const contact = opt('contact', '') ? path.resolve(opt('contact')) : null;
+const audio = opt('audio', '') ? path.resolve(opt('audio')) : null; // optional narration track; default is a silent AAC track
 if (!opt('kit') || !sb || !opt('out')) {
-  console.error('Usage: node render_reel.mjs --kit <dir> --storyboard <kit-relative.json> --out <file.mp4> [--contact sheet.png] [--fps 30] [--chrome path]');
+  console.error('Usage: node render_reel.mjs --kit <dir> --storyboard <kit-relative.json> --out <file.mp4> [--contact sheet.png] [--audio voice.wav] [--fps 30] [--chrome path]');
   process.exit(2);
 }
 const chrome = [opt('chrome'), process.env.CHROME_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome',
@@ -56,8 +57,9 @@ const fps = Number(opt('fps', String(fps0))) || 30;
 await page.setViewportSize({ width: size[0], height: size[1] });
 const frames = Math.round(dur * fps);
 
+const audioIn = audio ? ['-i', audio, '-af', 'apad'] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
-  '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
+  ...audioIn, '-map', '0:v', '-map', '1:a', '-shortest',
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps),
   '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const ffDone = new Promise(r => ff.on('close', r));
